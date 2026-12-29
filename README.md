@@ -8,7 +8,7 @@ CellFlow is a Swing desktop spreadsheet application built on an object-oriented 
 
 ## Desktop Quickstart
 
-**Requirements:** JDK 21 and Maven. Open a terminal in the repository root (the folder containing `pom.xml`), then run:
+**Requirements:** JDK 21 and Maven. See the [tool setup and version checks](#compile-and-package) if starting on a new computer. Open a terminal in the repository root (the folder containing `pom.xml`), then run:
 
 ```bash
 mvn clean package
@@ -132,17 +132,22 @@ CellFlow/
 
 ### Compile and Package
 
-If `java` and `mvn` are on your `PATH`:
+From the repository root (the folder containing `pom.xml`), first check the tools:
+
+```bash
+mvn -v
+java -version
+```
+
+For this guide, both commands should report Java 21 (Maven also reports the Java home it uses). On Windows, use a fresh PowerShell window:
+
+- If `mvn` is not recognized, follow the [Apache Maven installation guide](https://maven.apache.org/install.html), add Maven's `bin` directory to your PATH, then reopen PowerShell.
+- If Maven uses a different Java version, set `JAVA_HOME` to your own JDK 21 installation directory, not its `bin` folder. Ensure the JDK's `bin` directory is on PATH ahead of any older Java installations. Reopen PowerShell and run both version checks again.
+
+Once the tools are ready, build the project:
 
 ```bash
 mvn clean package
-```
-
-On Windows with Microsoft JDK 21 and IntelliJ's bundled Maven (used during verification in this environment):
-
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot"
-& "C:\Program Files\JetBrains\IntelliJ IDEA 2026.3\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" clean package
 ```
 
 ### Run Tests
